@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Mi Enana, Gabriela</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --color-lila: #d6c8ff;
+            --color-lila-oscuro: #a68eee;
+            --color-dorado: #ffd700;
+            --color-celeste: #b3e0ff;
+            --color-rosa: #ffb6c1;
+            --color-blanco: #fffaf0;
+            --color-texto: #5a4a7a;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(135deg, #faf4ff 0%, #f0f8ff 100%);
+            color: var(--color-texto);
+            line-height: 1.6;
+            overflow-x: hidden;
+            padding: 0;
+            margin: 0;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Portada con efecto parallax */
+        .cover {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 2rem;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(rgba(214, 200, 255, 0.2), rgba(182, 158, 238, 0.4)), url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect fill="none" width="100" height="100"/><path fill="%23d6c8ff" fill-opacity="0.2" d="M30,30 Q50,10 70,30 T90,50 T70,70 T30,70 T10,50 T30,30"/></svg>');
+            background-size: 300px;
+        }
+        
+        .title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 5.5rem;
+            color: var(--color-lila-oscuro);
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.1);
+            margin-bottom: 1rem;
+            position: relative;
+            z-index: 2;
+            animation: fadeIn 2s ease;
+        }
+        
+        .subtitle {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-style: italic;
+            color: var(--color-dorado);
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+            margin-bottom: 3rem;
+            font-weight: 500;
+            animation: fadeIn 2.5s ease;
+        }
+        
+        /* Secciones */
+        .section {
+            padding: 6rem 2rem;
+            position: relative;
+        }
+        
+        .section:nth-child(even) {
+            background-color: rgba(255, 255, 255, 0.5);
+        }
+        
+        .section-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3.5rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            color: var(--color-lila-oscuro);
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: "";
+            display: block;
+            width: 100px;
+            height: 3px;
+            background: linear-gradient(to right, var(--color-lila), var(--color-dorado), var(--color-lila));
+            margin: 15px auto;
+            border-radius: 3px;
+        }
+        
+        /* Frases */
+        .phrases {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+            margin-top: 3rem;
+        }
+        
+        .phrase-card {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            padding: 2.5rem 2rem;
+            box-shadow: 0 10px 30px rgba(166, 142, 238, 0.15);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(214, 200, 255, 0.3);
+        }
+        
+        .phrase-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 15px 35px rgba(166, 142, 238, 0.25);
+        }
+        
+        .phrase-card::before {
+            content: """;
+            position: absolute;
+            top: 10px;
+            left: 15px;
+            font-family: 'Playfair Display', serif;
+            font-size: 5rem;
+            color: var(--color-lila);
+            opacity: 0.2;
+            line-height: 1;
+        }
+        
+        .phrase-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            font-style: italic;
+            line-height: 1.7;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+            color: var(--color-texto);
+        }
+        
+        /* Foto */
+        .photo-section {
+            text-align: center;
+            position: relative;
+        }
+        
+        .photo-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3rem;
+            color: var(--color-lila-oscuro);
+            margin-bottom: 2rem;
+        }
+        
+        .photo-frame {
+            width: 100%;
+            max-width: 500px;
+            height: 500px;
+            margin: 0 auto;
+            border: 12px solid transparent;
+            border-image: linear-gradient(45deg, var(--color-lila), var(--color-dorado), var(--color-celeste));
+            border-image-slice: 1;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative;
+            background: linear-gradient(45deg, #f0e6ff, #e6f0ff);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--color-lila);
+            font-style: italic;
+            transition: all 0.5s ease;
+        }
+        
+        .photo-frame:hover {
+            transform: scale(1.03);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.2);
+        }
+        
+        .photo-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        
+        /* Sección de llamadas */
+        .calls-section {
+            background: linear-gradient(135deg, rgba(214, 200, 255, 0.15) 0%, rgba(179, 224, 255, 0.2) 100%);
+            border-radius: 25px;
+            padding: 4rem 3rem;
+            margin: 3rem auto;
+            max-width: 900px;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(214, 200, 255, 0.4);
+            box-shadow: 0 10px 30px rgba(166, 142, 238, 0.1);
+        }
+        
+        .calls-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3rem;
+            color: var(--color-lila-oscuro);
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+        
+        .calls-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            line-height: 1.8;
+            text-align: center;
+            margin-bottom: 2rem;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .phone-icon {
+            font-size: 2.2rem;
+            color: var(--color-dorado);
+            animation: ring 4s infinite;
+            display: inline-block;
+            margin: 0 0.8rem;
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+        }
+        
+        /* Elementos decorativos */
+        .star {
+            position: absolute;
+            background: var(--color-dorado);
+            border-radius: 50%;
+            animation: twinkle 5s infinite;
+            box-shadow: 0 0 10px var(--color-dorado);
+        }
+        
+        .flower {
+            position: absolute;
+            font-size: 2.2rem;
+            opacity: 0.4;
+            color: var(--color-lila-oscuro);
+            z-index: 1;
+            animation: float 8s infinite;
+        }
+        
+        .sparkle {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            background: var(--color-dorado);
+            border-radius: 50%;
+            animation: sparkle 4s infinite;
+            box-shadow: 0 0 8px var(--color-dorado);
+        }
+        
+        .heart {
+            position: absolute;
+            color: var(--color-rosa);
+            font-size: 1.8rem;
+            animation: float 6s infinite;
+            opacity: 0.7;
+            text-shadow: 0 0 10px rgba(255, 182, 193, 0.5);
+        }
+        
+        .bubble {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.7);
+            border-radius: 50%;
+            animation: float 10s infinite;
+            box-shadow: 0 0 15px rgba(255, 255, 255, 0.8);
+        }
+        
+        /* Animaciones */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; transform: scale(0.8); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+        
+        @keyframes sparkle {
+            0% { transform: scale(0) rotate(0deg); opacity: 0; }
+            50% { transform: scale(1.5) rotate(180deg); opacity: 1; }
+            100% { transform: scale(0) rotate(360deg); opacity: 0; }
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            33% { transform: translateY(-15px) rotate(3deg); }
+            66% { transform: translateY(10px) rotate(-3deg); }
+        }
+        
+        @keyframes ring {
+            0%, 100% { transform: rotate(0deg); }
+            2% { transform: rotate(15deg); }
+            4% { transform: rotate(-15deg); }
+            6% { transform: rotate(15deg); }
+            8% { transform: rotate(-15deg); }
+            10% { transform: rotate(0deg); }
+        }
+        
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 4rem 2rem;
+            background: linear-gradient(to bottom, rgba(255, 250, 240, 0.5), rgba(214, 200, 255, 0.2));
+            color: var(--color-lila-oscuro);
+            font-family: 'Playfair Display', serif;
+            font-size: 1.1rem;
+            position: relative;
+        }
+        
+        .footer-heart {
+            color: var(--color-rosa);
+            font-size: 1.5rem;
+            margin: 0 0.3rem;
+            animation: pulse 1.5s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .title {
+                font-size: 4rem;
+            }
+            
+            .subtitle {
+                font-size: 1.5rem;
+            }
+            
+            .section-title {
+                font-size: 2.8rem;
+            }
+            
+            .photo-frame {
+                height: 400px;
+                max-width: 400px;
+            }
+            
+            .calls-section {
+                padding: 3rem 2rem;
+            }
+            
+            .calls-title {
+                font-size: 2.5rem;
+            }
+            
+            .phrase-text, .calls-text {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Portada -->
+    <section class="cover">
+        <h1 class="title">Enana, mi mejor amiga</h1>
+        <p class="subtitle">desde el 10 de agosto</p>
+        
+        <!-- Elementos decorativos -->
+        <div class="star" style="top: 20%; left: 15%; width: 5px; height: 5px; animation-delay: 1s;"></div>
+        <div class="star" style="top: 80%; left: 80%; width: 4px; height: 4px; animation-delay: 2s;"></div>
+        <div class="star" style="top: 40%; left: 90%; width: 6px; height: 6px; animation-delay: 3s;"></div>
+        <div class="flower" style="top: 15%; left: 10%;">✿</div>
+        <div class="flower" style="top: 75%; left: 85%;">✿</div>
+        <div class="sparkle" style="top: 30%; left: 20%; animation-delay: 0.5s;"></div>
+        <div class="sparkle" style="top: 60%; left: 70%; animation-delay: 1.5s;"></div>
+        <div class="heart" style="top: 25%; left: 80%;">❤️</div>
+        <div class="heart" style="top: 70%; left: 15%;">❤️</div>
+        <div class="bubble" style="top: 40%; left: 30%; width: 20px; height: 20px; animation-delay: 2s;"></div>
+        <div class="bubble" style="top: 65%; left: 60%; width: 15px; height: 15px; animation-delay: 5s;"></div>
+    </section>
+    
+    <!-- Sección de Frases -->
+    <section class="section">
+        <h2 class="section-title">Razones por las que brillas</h2>
+        <div class="phrases container">
+            <div class="phrase-card">
+                <p class="phrase-text">Eres el sol que ilumina mis días grises y la luna que acompaña mis noches</p>
+            </div>
+            <div class="phrase-card">
+                <p class="phrase-text">Tu risa es mi melodía favorita, ese sonido que guardo en el corazón para los días tristes</p>
+            </div>
+            <div class="phrase-card">
+                <p class="phrase-text">Contigo hasta lo ordinario se vuelve extraordinario, un simple abrazo se convierte en un momento memorable</p>
+            </div>
+            <div class="phrase-card">
+                <p class="phrase-text">Eres el espejo que me muestra mi mejor versión y la mano que me levanta cuando tropiezo</p>
+            </div>
+        </div>
+        
+        <!-- Elementos decorativos -->
+        <div class="star" style="top: 30%; left: 5%; width: 4px; height: 4px; animation-delay: 0.7s;"></div>
+        <div class="flower" style="top: 80%; left: 95%;">✿</div>
+        <div class="heart" style="top: 40%; left: 3%;">❤️</div>
+    </section>
+    
+    <!-- Sección de Llamadas -->
+    <section class="section">
+        <div class="container">
+            <div class="calls-section">
+                <h3 class="calls-title">Nuestras Llamadas <span class="phone-icon">📞</span></h3>
+                <p class="calls-text">Nuestras llamadas son ese espacio sagrado donde el tiempo se detiene y la distancia desaparece, no importa si hablamos durante horas o solo unos minutos, cada conversación es un hilo que teje nuestra amistad, un recordatorio de que aunque no estemos físicamente juntos, nuestra conexión permanece intacta</p>
+                <p class="calls-text">Tu voz se convierte en un abrazo audible, en ese lugar seguro donde puedo ser yo mismo <span class="phone-icon">📱</span> A veces ni siquiera necesitamos palabras, esos silencios cómodos dicen más que cualquier frase elaborada, eres mi persona, esa a quien llamo cuando el mundo parece demasiado ruidoso o demasiado silencioso</p>
+                <p class="calls-text">Y siempre termino nuestras llamadas con una sonrisa, recordando por qué el 10 de agosto fue el día en que mi vida ganó un tesoro invaluable</p>
+                
+                <!-- Elementos decorativos -->
+                <div class="sparkle" style="top: 20%; left: 10%; animation-delay: 0.2s;"></div>
+                <div class="sparkle" style="top: 60%; left: 90%; animation-delay: 1.2s;"></div>
+                <div class="heart" style="top: 30%; left: 5%;">❤️</div>
+                <div class="bubble" style="top: 75%; left: 15%; width: 12px; height: 12px; animation-delay: 3s;"></div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Sección de Foto -->
+    <section class="section photo-section">
+        <h2 class="photo-title">Tú, Enana</h2>
+        <div class="photo-frame">
+            <img src="Enana.JPG" alt="Gabriela">
+            <p>foto favorita</p>
+        </div>
+        <div class="sparkle" style="top: 50%; left: 25%; animation-delay: 0.2s;"></div>
+        <div class="sparkle" style="top: 45%; left: 75%; animation-delay: 1.8s;"></div>
+        <div class="flower" style="top: 35%; left: 20%;">✿</div>
+        <div class="flower" style="top: 60%; left: 80%;">✿</div>
+    </section>
+    
+    <!-- Otra Sección de Frases -->
+    <section class="section">
+        <h2 class="section-title">Pequeños momentos, grandes recuerdos</h2>
+        <div class="phrases container">
+            <div class="phrase-card">
+                <p class="phrase-text">Eres mi cómplice en el arte de encontrar felicidad en las pequeñas locuras</p>
+            </div>
+            <div class="phrase-card">
+                <p class="phrase-text">Gracias por ser mi refugio seguro, el lugar donde puedo ser yo sin máscaras ni pretensiones</p>
+            </div>
+            <div class="phrase-card">
+                <p class="phrase-text">El mundo debería tener más Gabrielas, personas que iluminan con su simple existencia</p>
+            </div>
+            <div class="phrase-card">
+                <p class="phrase-text">Nuestra amistad es mi tesoro más preciado, el que guardo celosamente en el rincón más seguro de mi corazón</p>
+            </div>
+        </div>
+        
+        <!-- Elementos decorativos -->
+        <div class="star" style="top: 40%; left: 92%; width: 5px; height: 5px; animation-delay: 2.3s;"></div>
+        <div class="flower" style="top: 20%; left: 7%;">✿</div>
+        <div class="flower" style="top: 65%; left: 4%;">✿</div>
+        <div class="heart" style="top: 75%; left: 90%;">❤️</div>
+    </section>
+
+    <script>
+        // Crear elementos decorativos dinámicamente
+        document.addEventListener('DOMContentLoaded', function() {
+            const body = document.querySelector('body');
+            
+            // Crear estrellas adicionales
+            for (let i = 0; i < 20; i++) {
+                const star = document.createElement('div');
+                star.classList.add('star');
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.width = Math.random() * 4 + 2 + 'px';
+                star.style.height = star.style.width;
+                star.style.animationDelay = Math.random() * 5 + 's';
+                body.appendChild(star);
+            }
+            
+            // Crear destellos adicionales
+            for (let i = 0; i < 15; i++) {
+                const sparkle = document.createElement('div');
+                sparkle.classList.add('sparkle');
+                sparkle.style.left = Math.random() * 100 + '%';
+                sparkle.style.top = Math.random() * 100 + '%';
+                sparkle.style.animationDelay = Math.random() * 4 + 's';
+                body.appendChild(sparkle);
+            }
+            
+            // Crear corazones adicionales
+            for (let i = 0; i < 8; i++) {
+                const heart = document.createElement('div');
+                heart.classList.add('heart');
+                heart.innerHTML = '❤️';
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.top = Math.random() * 100 + '%';
+                heart.style.animationDelay = Math.random() * 6 + 's';
+                body.appendChild(heart);
+            }
+            
+            // Crear burbujas adicionales
+            for (let i = 0; i < 10; i++) {
+                const bubble = document.createElement('div');
+                bubble.classList.add('bubble');
+                bubble.style.left = Math.random() * 100 + '%';
+                bubble.style.top = Math.random() * 100 + '%';
+                bubble.style.width = Math.random() * 20 + 10 + 'px';
+                bubble.style.height = bubble.style.width;
+                bubble.style.animationDelay = Math.random() * 10 + 's';
+                body.appendChild(bubble);
+            }
+        });
+    </script>
+</body>
+</html>
